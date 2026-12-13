@@ -1,0 +1,39 @@
+name: Daily Islam Reels
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-hosny-amiri fonts-dejavu-core
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Build today's two videos
+        run: python bot.py build
+      - name: Commit videos
+        run: |
+          git config user.name "islam-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A media
+          git commit -m "Daily media $(date -u +%F)" || echo "nothing to commit"
+          git push
+      - name: Wait for GitHub CDN
+        run: sleep 30
+      - name: Publish to Instagram
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+        run: python bot.py publish
