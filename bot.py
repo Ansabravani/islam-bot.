@@ -22,7 +22,7 @@ W, H = 1080, 1920
 OUT = Path("media")
 ACCOUNT = os.getenv("ACCOUNT_NAME", "The Glossary of Islam")
 RECITER = os.getenv("RECITER", "ar.alafasy")  # change to a reciter whose audio you may use
-GRAPH = "https://graph.instagram.com/v21.0"
+GRAPH = "https://graph.facebook.com/v21.0"
 TAGS = "#Quran #Islam #Muslim #Deen #Reminder"
 
 
