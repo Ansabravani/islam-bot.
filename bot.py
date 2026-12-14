@@ -242,7 +242,7 @@ def build():
     v_audio = download(verse["audio"], tmp / "verse.mp3")
     h_audio = download(bg["audio"], tmp / "bg.mp3")
 
-    make_card(tmp / "v.png", "VERSE OF THE DAY", verse["arabic"], verse["english"],
+    make_card(tmp / "v.png", "VERSE OF THE DAY", None, verse["english"],
               [verse["ref"], "Recitation: " + verse["reciter"]])
     make_card(tmp / "h.png", "HADITH OF THE DAY", None, hadith["text"], [hadith["ref"]])
 
